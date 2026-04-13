@@ -1,11 +1,11 @@
 import requests
-from .Source.interface import ScrapingSource
+from Source.interface import ScrapingSource
 
 class Scraper():
     def __init__(self,source:ScrapingSource):
         self.source = source
 
-    def Search(self,keyword:str):
+    def Scrape(self,keyword:str):
         url = self.source.Url(keyword)
         response = requests.get(url)
         if response.status_code != 200:
